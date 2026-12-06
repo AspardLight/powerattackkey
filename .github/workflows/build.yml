@@ -18,6 +18,13 @@ jobs:
           repository: alandtse/CommonLibSSE-NG
           path: extern/CommonLibSSE-NG
 
+      - name: Checkout spdlog
+        uses: actions/checkout@v4
+        with:
+          repository: gabime/spdlog
+          ref: v1.15.3
+          path: extern/spdlog
+
       - name: Configure CMake
         run: >
           cmake -B build -A x64
