@@ -6,6 +6,16 @@ project(
   LANGUAGES CXX
 )
 
+include(FetchContent)
+set(SPDLOG_WCHAR_TO_UTF8_SUPPORT ON CACHE BOOL "" FORCE)
+set(SPDLOG_FMT_EXTERNAL ON CACHE BOOL "" FORCE)
+FetchContent_Declare(
+  spdlog
+  GIT_REPOSITORY https://github.com
+  GIT_TAG v1.15.3
+)
+FetchContent_MakeAvailable(spdlog)
+
 file(
   GLOB_RECURSE
   SOURCES
@@ -25,8 +35,6 @@ set(ENABLE_SKYRIM_AE ON CACHE BOOL "" FORCE)
 set(ENABLE_SKYRIM_SE OFF CACHE BOOL "" FORCE)
 set(ENABLE_SKYRIM_VR OFF CACHE BOOL "" FORCE)
 set(BUILD_TESTS OFF CACHE BOOL "" FORCE)
-
-add_compile_definitions(SPDLOG_HEADER_ONLY SPDLOG_WCHAR_TO_UTF8_SUPPORT)
 
 add_subdirectory(extern/CommonLibSSE-NG)
 include(extern/CommonLibSSE-NG/cmake/CommonLibSSE.cmake)
