@@ -1,0 +1,36 @@
+name: Build PowerAttackKey (1.7.104)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Clone latest CommonLibSSE-NG (1.7.104 support)
+        run: git clone --depth 1 https://github.com extern/CommonLibSSE-NG
+
+      - name: Setup MSVC
+        uses: ilammy/msvc-dev-cmd@v1
+
+      - name: Setup vcpkg
+        uses: lukka/run-vcpkg@v11
+        with:
+          vcpkgGitCommitId: 'f9d77ef46dfe708b51db358acdea2b97615d5193'
+
+      - name: Configure CMake
+        run: cmake --preset release
+
+      - name: Build Release DLL
+        run: cmake --build build/release --config Release
+
+      - name: Upload PowerAttackKey.dll
+        uses: actions/upload-artifact@v4
+        with:
+          name: PowerAttackKey-1.7.104
+          path: build/release/PowerAttackKey.dll
