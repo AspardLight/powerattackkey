@@ -21,10 +21,13 @@ jobs:
       - name: Setup MSVC
         uses: ilammy/msvc-dev-cmd@v1
 
+      - name: Setup Ninja
+        uses: sean-middleditch/gha-setup-ninja@v4
+
       - name: Setup vcpkg
         uses: lukka/run-vcpkg@v11
         with:
-          vcpkgGitCommitId: 'f9d77ef46dfe708b51db358acdea2b97615d5193'
+          vcpkgGitCommitId: 'latest'
 
       - name: Configure CMake
         run: cmake --preset release
