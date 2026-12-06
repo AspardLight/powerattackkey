@@ -6,10 +6,6 @@ project(
   LANGUAGES CXX
 )
 
-set(SPDLOG_WCHAR_TO_UTF8_SUPPORT ON CACHE BOOL "" FORCE)
-set(SPDLOG_FMT_EXTERNAL ON CACHE BOOL "" FORCE)
-add_subdirectory(extern/spdlog)
-
 file(
   GLOB_RECURSE
   SOURCES
