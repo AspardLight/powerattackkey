@@ -4,6 +4,7 @@
       "simpleini",
       "spdlog",
       "fmt",
-      "rapidcsv"
+      "rapidcsv",
+      "directxtk"
     ]
 }
