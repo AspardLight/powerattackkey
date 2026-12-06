@@ -26,8 +26,6 @@ jobs:
 
       - name: Setup vcpkg
         uses: lukka/run-vcpkg@v11
-        with:
-          vcpkgGitCommitId: 'latest'
 
       - name: Configure CMake
         run: cmake --preset release
