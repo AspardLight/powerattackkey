@@ -2,7 +2,12 @@
     "$schema": "https://githubusercontent.com",
     "dependencies": [
       "simpleini",
-      "spdlog",
+      {
+        "name": "spdlog",
+        "features": [
+          "wchar"
+        ]
+      },
       "fmt",
       "rapidcsv",
       "directxtk"
