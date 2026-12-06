@@ -22,7 +22,7 @@ jobs:
         uses: ilammy/msvc-dev-cmd@v1
 
       - name: Setup Ninja
-        uses: sean-middleditch/gha-setup-ninja@v4
+        run: choco install ninja -y
 
       - name: Setup vcpkg
         uses: lukka/run-vcpkg@v11
