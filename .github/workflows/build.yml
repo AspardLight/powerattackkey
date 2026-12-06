@@ -24,11 +24,6 @@ jobs:
       - name: Setup Ninja
         run: choco install ninja -y
 
-      - name: Update built-in vcpkg
-        run: |
-          cd $env:VCPKG_ROOT
-          git pull
-
       - name: Configure CMake
         run: cmake --preset release
 
