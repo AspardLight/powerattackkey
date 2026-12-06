@@ -1,6 +1,9 @@
 {
     "$schema": "https://githubusercontent.com",
     "dependencies": [
-      "simpleini"
+      "simpleini",
+      "spdlog",
+      "fmt",
+      "rapidcsv"
     ]
 }
