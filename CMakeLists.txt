@@ -26,7 +26,7 @@ set(ENABLE_SKYRIM_SE OFF CACHE BOOL "" FORCE)
 set(ENABLE_SKYRIM_VR OFF CACHE BOOL "" FORCE)
 set(BUILD_TESTS OFF CACHE BOOL "" FORCE)
 
-add_compile_definitions(SPDLOG_WCHAR_TO_UTF8_SUPPORT)
+add_compile_definitions(SPDLOG_HEADER_ONLY SPDLOG_WCHAR_TO_UTF8_SUPPORT)
 
 add_subdirectory(extern/CommonLibSSE-NG)
 include(extern/CommonLibSSE-NG/cmake/CommonLibSSE.cmake)
