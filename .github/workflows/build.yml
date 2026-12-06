@@ -12,8 +12,11 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Clone latest CommonLibSSE-NG (1.7.104 support)
-        run: git clone --depth 1 https://github.com extern/CommonLibSSE-NG
+      - name: Checkout latest CommonLibSSE-NG (1.7.104 support)
+        uses: actions/checkout@v4
+        with:
+          repository: alandtse/CommonLibSSE-NG
+          path: extern/CommonLibSSE-NG
 
       - name: Setup MSVC
         uses: ilammy/msvc-dev-cmd@v1
