@@ -19,13 +19,17 @@ jobs:
           path: extern/CommonLibSSE-NG
 
       - name: Configure CMake
-        run: cmake --preset release
+        run: >
+          cmake -B build -A x64
+          -DCMAKE_TOOLCHAIN_FILE=C:/vcpkg/scripts/buildsystems/vcpkg.cmake
+          -DVCPKG_TARGET_TRIPLET=x64-windows-static-md
+          -DVCPKG_OVERLAY_TRIPLETS=cmake
 
       - name: Build Release DLL
-        run: cmake --build build/release --config Release
+        run: cmake --build build --config Release
 
       - name: Upload PowerAttackKey.dll
         uses: actions/upload-artifact@v4
         with:
           name: PowerAttackKey-1.7.104
-          path: build/release/Release/PowerAttackKey.dll
+          path: build/Release/PowerAttackKey.dll
